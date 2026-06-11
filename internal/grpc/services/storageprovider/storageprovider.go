@@ -286,6 +286,18 @@ func (s *Service) Unlock(ctx context.Context, req *provider.UnlockRequest) (*pro
 	}, nil
 }
 
+func (s *Service) SetImmutable(ctx context.Context, req *provider.SetImmutableRequest) (*provider.SetImmutableResponse, error) {
+	return &provider.SetImmutableResponse{
+		Status: status.NewUnimplemented(ctx, nil, "SetImmutable not yet implemented"),
+	}, nil
+}
+
+func (s *Service) UnsetImmutable(ctx context.Context, req *provider.UnsetImmutableRequest) (*provider.UnsetImmutableResponse, error) {
+	return &provider.UnsetImmutableResponse{
+		Status: status.NewUnimplemented(ctx, nil, "UnsetImmutable not yet implemented"),
+	}, nil
+}
+
 func (s *Service) InitiateFileDownload(ctx context.Context, req *provider.InitiateFileDownloadRequest) (*provider.InitiateFileDownloadResponse, error) {
 	// TODO(labkode): maybe add some checks before download starts? eg. check permissions?
 	// TODO(labkode): maybe add short-lived token?
@@ -709,36 +721,6 @@ func (s *Service) TouchFile(ctx context.Context, req *provider.TouchFileRequest)
 
 	return &provider.TouchFileResponse{
 		Status: status.NewStatusFromErrType(ctx, "touch file", err),
-	}, nil
-}
-
-func (s *Service) AddLabel(ctx context.Context, req *provider.AddLabelRequest) (*provider.AddLabelResponse, error) {
-	appctx.GetLogger(ctx).Debug().Msg("AddLabel")
-
-	err := s.Storage.AddLabel(ctx, req.Ref, req.UserId, req.Label)
-	if err != nil {
-		return &provider.AddLabelResponse{
-			Status: status.NewStatusFromErrType(ctx, "add label", err),
-		}, nil
-	}
-
-	return &provider.AddLabelResponse{
-		Status: status.NewOK(ctx),
-	}, nil
-}
-
-func (s *Service) RemoveLabel(ctx context.Context, req *provider.RemoveLabelRequest) (*provider.RemoveLabelResponse, error) {
-	appctx.GetLogger(ctx).Debug().Msg("RemoveLabel")
-
-	err := s.Storage.RemoveLabel(ctx, req.Ref, req.UserId, req.Label)
-	if err != nil {
-		return &provider.RemoveLabelResponse{
-			Status: status.NewStatusFromErrType(ctx, "remove label", err),
-		}, nil
-	}
-
-	return &provider.RemoveLabelResponse{
-		Status: status.NewOK(ctx),
 	}, nil
 }
 
